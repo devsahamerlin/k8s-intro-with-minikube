@@ -136,3 +136,10 @@ kubectl describe pvc mongodb-pvc
 
 kubectl get pv
 ```
+
+### TroubleShouting
+
+```shell
+kubectl logs frontend-8686cc7dbb-q25q 
+kubectl describe pod frontend-8686cc7dbb-q25q  
+```
