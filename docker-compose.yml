@@ -1,0 +1,54 @@
+version: '3.7'
+
+services:
+  employee-management-db:
+    image: mongo:7.0.0
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - employee-management-data:/data/db
+
+  employee-management-api:
+    image: devsahamerlin/employees-management-api:latest
+    restart: always
+    environment:
+      NODE_ENV: development
+      MONGO_CONNECTION_URL: mongodb://employee-management-db:27017/employees-management
+    ports:
+      - '5002:5002'
+    depends_on:
+      - employee-management-db
+
+  employee-management-api-ha1:
+    image: devsahamerlin/employees-management-web-app-new:latest
+    restart: always
+    environment:
+      NODE_ENV: development
+      MONGO_CONNECTION_URL: mongodb://employee-management-db:27017/employees-management
+    ports:
+      - '5003:5002'
+    depends_on:
+      - employee-management-db
+
+  employee-management-api-ha2:
+    image: devsahamerlin/employees-management-api:latest
+    restart: always
+    environment:
+      NODE_ENV: development
+      MONGO_CONNECTION_URL: mongodb://employee-management-db:27017/employees-management
+    ports:
+      - '5004:5002'
+    depends_on:
+      - employee-management-db
+
+  employee-management-app:
+    image: devsahamerlin/employees-management-app:latest
+    restart: always
+    ports:
+      - '80:80'
+    depends_on:
+      - employee-management-api
+
+volumes:
+  employee-management-data:
